@@ -1,5 +1,21 @@
 # @langchain/core
 
+## 1.5.6
+
+### Patch Changes
+
+- [#12550](https://github.com/langchain-ai/langchainjs/pull/12550) [`7819fe6`](https://github.com/langchain-ai/langchainjs/commit/7819fe605562dea5e864512e3ac2589216004674) Thanks [@sera-wi](https://github.com/sera-wi)! - fix(core): translate failed Anthropic server tool results (web search, code execution, MCP) into `server_tool_call_result` blocks with `status: "error"`
+
+  `ServerToolCallResult` gains an optional `errorCode`, set from the provider's `error_code` for failed Anthropic web search and code execution results.
+
+- [#12550](https://github.com/langchain-ai/langchainjs/pull/12550) [`7819fe6`](https://github.com/langchain-ai/langchainjs/commit/7819fe605562dea5e864512e3ac2589216004674) Thanks [@sera-wi](https://github.com/sera-wi)! - fix(anthropic): translate web fetch server tool calls and results
+
+  The Anthropic block translator turns `web_fetch` `server_tool_use` blocks into `server_tool_call` blocks with the URL in `args`, and `web_fetch_tool_result` blocks into `server_tool_call_result` blocks, with `status: "error"` and `errorCode` on failure. `ChatAnthropic` streaming keeps `web_fetch_tool_result` blocks, and v1 history sends web fetch calls and results back to Anthropic.
+
+- [#12551](https://github.com/langchain-ai/langchainjs/pull/12551) [`7dcdef6`](https://github.com/langchain-ai/langchainjs/commit/7dcdef61c2bcdb16c21b10ad39382bf73e1e1748) Thanks [@sera-wi](https://github.com/sera-wi)! - fix(core): keep the page URL of OpenAI web search `open_page` and `find` actions
+
+  The OpenAI Responses translator now puts `action.url` into the `web_search` `server_tool_call` args, so `contentBlocks` show which page the model opened or searched instead of empty args.
+
 ## 1.5.5
 
 ### Patch Changes

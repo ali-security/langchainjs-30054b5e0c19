@@ -1,5 +1,13 @@
 # @langchain/openai
 
+## 1.8.9
+
+### Patch Changes
+
+- [#12543](https://github.com/langchain-ai/langchainjs/pull/12543) [`b160027`](https://github.com/langchain-ai/langchainjs/commit/b160027263a58297a735bb37f74d8a8a18784500) Thanks [@ccurme](https://github.com/ccurme)! - feat(openai): support persistent reasoning output items
+
+  `ChatOpenAI` now keeps the `reasoning_deadline`, `current_time_reminder`, `clock_call`, and `clock_call_output` items that persistent reasoning returns. It keeps them when streaming and sends them back on the next request, including with `zdrEnabled`. Setting `reasoning.experimental` now routes requests to the Responses API, and `tools.clock()` returns the hosted clock tool that persistent reasoning needs.
+
 ## 1.8.8
 
 ### Patch Changes

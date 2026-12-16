@@ -1,5 +1,19 @@
 # @langchain/anthropic
 
+## 1.6.10
+
+### Patch Changes
+
+- [#12550](https://github.com/langchain-ai/langchainjs/pull/12550) [`7819fe6`](https://github.com/langchain-ai/langchainjs/commit/7819fe605562dea5e864512e3ac2589216004674) Thanks [@sera-wi](https://github.com/sera-wi)! - fix(anthropic): keep code execution and MCP blocks when streaming and in history
+
+  `ChatAnthropic` streaming no longer drops `code_execution_tool_result`, `bash_code_execution_tool_result`, `text_editor_code_execution_tool_result`, `mcp_tool_use` and `mcp_tool_result` blocks. When replaying history, `web_fetch_tool_result`, `code_execution_tool_result`, `mcp_tool_use` and `mcp_tool_result` blocks are sent back to Anthropic, and streamed `mcp_tool_use` input is rebuilt from its JSON deltas.
+
+- [#12550](https://github.com/langchain-ai/langchainjs/pull/12550) [`7819fe6`](https://github.com/langchain-ai/langchainjs/commit/7819fe605562dea5e864512e3ac2589216004674) Thanks [@sera-wi](https://github.com/sera-wi)! - fix(anthropic): translate web fetch server tool calls and results
+
+  The Anthropic block translator turns `web_fetch` `server_tool_use` blocks into `server_tool_call` blocks with the URL in `args`, and `web_fetch_tool_result` blocks into `server_tool_call_result` blocks, with `status: "error"` and `errorCode` on failure. `ChatAnthropic` streaming keeps `web_fetch_tool_result` blocks, and v1 history sends web fetch calls and results back to Anthropic.
+
+- [#12550](https://github.com/langchain-ai/langchainjs/pull/12550) [`7819fe6`](https://github.com/langchain-ai/langchainjs/commit/7819fe605562dea5e864512e3ac2589216004674) Thanks [@sera-wi](https://github.com/sera-wi)! - fix(anthropic): send failed web search results back to Anthropic when replaying `output_version: "v1"` history
+
 ## 1.6.9
 
 ### Patch Changes
